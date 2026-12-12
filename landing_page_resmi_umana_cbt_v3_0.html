@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMANA CBT v3.0 — Kolaborasi Teknologi &amp; Wibawa Pengawas untuk Ujian Bermartabat</title>
+  <meta name="description" content="Sistem Ujian Berbasis Komputer & HP (PWA) khusus Madrasah, Pesantren, dan Sekolah Islam. Sekali bayar (Jual Putus) tanpa langganan tahunan, dilengkapi UMANA Shield Max v3.0, Kartu Kronologi Detik, dan Pakta Integritas." />
+  <meta name="theme-color" content="#0B3B24" />
+  <link rel="icon" type="image/png" href="/assets/UMANA-Logo-Utama-Master.png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri (Kaligrafi Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arab: ['"Amiri"', 'serif']
+          },
+          colors: {
+            emeraldRoyal: '#0B3B24',
+            emeraldDeep: '#0F5132',
+            emeraldSoft: '#E9F5EE',
+            goldRoyal: '#D4AF37',
+            goldDark: '#C89B2B',
+            goldLight: '#F6D365',
+            ivoryWarm: '#FAF8F2',
+            mintSoft: '#F4F7F5',
+            slateDeep: '#0F172A',
+            slateMuted: '#475569'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pola Geometris Islami Halus untuk Hero & CTA */
+    .islamic-pattern {
+      background-color: #0B3B24;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 75%, rgba(246, 211, 101, 0.10) 0%, transparent 45%),
+        linear-gradient(135deg, rgba(11, 59, 36, 0.96) 0%, rgba(15, 81, 50, 0.92) 55%, rgba(7, 40, 24, 0.98) 100%),
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(-45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 1px, transparent 1px, transparent 28px);
+    }
+
+    /* Gradien Emas Prestisius */
+    .gold-gradient {
+      background: linear-gradient(135deg, #F6D365 0%, #D4AF37 58%, #C89B2B 100%);
+    }
+
+    /* Slider Kustom untuk Kalkulator Biaya per Santri */
+    input[type="range"].umana-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].umana-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0F5132, #0B3B24);
+      border: 3px solid #F6D365;
+      box-shadow: 0 4px 12px rgba(11, 59, 36, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].umana-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"].umana-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0F5132, #0B3B24);
+      border: 3px solid #F6D365;
+      box-shadow: 0 4px 12px rgba(11, 59, 36, 0.35);
+      cursor: pointer;
+    }
+
+    /* Watermark samar di mockup ruang ujian */
+    .mockup-watermark {
+      background-image: repeating-linear-gradient(
+        -24deg,
+        transparent,
+        transparent 44px,
+        rgba(15, 81, 50, 0.04) 44px,
+        rgba(15, 81, 50, 0.04) 45px
+      );
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-ivoryWarm text-slateDeep font-sans antialiased selection:bg-emeraldDeep selection:text-white">
+
+  <!-- ==================== 1. STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-emeraldRoyal/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="relative w-10 h-10 md:w-11 md:h-11 rounded-xl bg-white border border-emeraldRoyal/15 shadow-sm flex items-center justify-center overflow-hidden p-1">
+            <img
+              src="/assets/UMANA-Logo-Utama-Master.png"
+              alt="Logo UMANA"
+              class="w-full h-full object-contain"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Automatic Inline SVG Fallback Crest (Zamrud & Emas) -->
+            <svg class="hidden w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#0B3B24"/>
+              <path d="M32 10L50 17V32C50 43.5 42.2 51.8 32 55C21.8 51.8 14 43.5 14 32V17L32 10Z" stroke="#D4AF37" stroke-width="2.5" stroke-linejoin="round"/>
+              <text x="32" y="39" text-anchor="middle" fill="#FFFFFF" font-family="Amiri, serif" font-size="24" font-weight="700">أ</text>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg md:text-xl tracking-tight text-emeraldRoyal">UMANA CBT</span>
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emeraldSoft text-emeraldDeep border border-emeraldDeep/15">v3.0</span>
+            </div>
+            <p class="text-[11px] text-slateMuted font-medium hidden sm:block">Edisi Wibawa &amp; Anti-Panik</p>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slateMuted">
+          <a href="#keunggulan" class="hover:text-emeraldDeep transition">Keunggulan</a>
+          <a href="#simulasi" class="hover:text-emeraldDeep transition">Simulasi</a>
+          <a href="#harga" class="hover:text-emeraldDeep transition">Harga Jual Putus</a>
+          <a href="#layanan-tambahan" class="hover:text-emeraldDeep transition">Layanan Tambahan</a>
+          <a href="#faq" class="hover:text-emeraldDeep transition">FAQ</a>
+        </nav>
+
+        <!-- Desktop Action Buttons -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <a
+            href="https://umana-cbt-demo.pages.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold text-emeraldDeep bg-emeraldSoft hover:bg-emeraldDeep/15 border border-emeraldDeep/15 transition"
+          >
+            Demo Live &#8599;
+          </a>
+          <a
+            href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20saya%20ingin%20konsultasi%20dan%20jadwalkan%20demo%20UMANA%20CBT%20v3.0%20untuk%20lembaga%20kami."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-emeraldDeep hover:bg-emeraldRoyal shadow-md shadow-emeraldDeep/20 transition"
+          >
+            Konsultasi WA
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="btnMobileMenu"
+          type="button"
+          aria-label="Buka menu navigasi"
+          class="lg:hidden p-2.5 rounded-xl text-emeraldRoyal bg-emeraldSoft/80 hover:bg-emeraldSoft border border-emeraldRoyal/10"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 shadow-xl">
+      <div class="flex flex-col gap-1.5 text-sm font-semibold text-slate-700">
+        <a href="#keunggulan" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-emeraldSoft hover:text-emeraldDeep">Keunggulan</a>
+        <a href="#simulasi" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-emeraldSoft hover:text-emeraldDeep">Simulasi Biaya</a>
+        <a href="#harga" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-emeraldSoft hover:text-emeraldDeep">Harga Jual Putus</a>
+        <a href="#layanan-tambahan" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-emeraldSoft hover:text-emeraldDeep">Layanan Tambahan</a>
+        <a href="#faq" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-emeraldSoft hover:text-emeraldDeep">FAQ</a>
+        <div class="grid grid-cols-2 gap-2.5 pt-3 mt-2 border-t border-slate-100">
+          <a
+            href="https://umana-cbt-demo.pages.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-center py-2.5 px-3 rounded-xl font-bold text-emeraldDeep bg-emeraldSoft border border-emeraldDeep/15"
+          >
+            Demo Live &#8599;
+          </a>
+          <a
+            href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20saya%20ingin%20konsultasi%20UMANA%20CBT%20v3.0."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-center py-2.5 px-3 rounded-xl font-bold text-white bg-emeraldDeep"
+          >
+            Konsultasi WA
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION + INTERACTIVE 3-TAB SHOWCASE ==================== -->
+  <section class="islamic-pattern text-white relative overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Top Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldRoyal/15 border border-goldLight/40 text-goldLight text-[11px] sm:text-xs font-extrabold tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-goldLight animate-pulse"></span>
+          EDISI WIBAWA &amp; ANTI-PANIK • SEKALI BAYAR TANPA LANGGANAN
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.15] text-white">
+          Kolaborasi Teknologi &amp; <span class="text-goldLight">Wibawa Pengawas</span> untuk Ujian yang Jujur dan Tenang
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-emerald-100/90 max-w-3xl mx-auto leading-relaxed">
+          Sistem Ujian Berbasis Komputer &amp; HP (PWA) khusus Madrasah, Pesantren, dan Sekolah Islam. Menutup celah curang digital dengan <strong class="text-white">bukti kronologi per detik</strong>, membina kejujuran lewat <strong class="text-white">Pakta Integritas</strong>, dan 100% menjadi aset mandiri lembaga tanpa iuran tahunan.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20saya%20ingin%20menjadwalkan%20Demo%20Gratis%20UMANA%20CBT%20v3.0%20untuk%20lembaga%20kami."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-emeraldRoyal gold-gradient shadow-lg shadow-black/25 hover:brightness-105 transition text-sm sm:text-base flex items-center justify-center gap-2"
+          >
+            <span>Jadwalkan Demo Gratis via WA</span>
+            <span>&rarr;</span>
+          </a>
+          <a
+            href="https://umana-cbt-demo.pages.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-white bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-sm transition text-sm sm:text-base flex items-center justify-center gap-2"
+          >
+            <span>Coba Demo Live Sekarang</span>
+            <span>&#8599;</span>
+          </a>
+        </div>
+
+        <!-- Honest Trust Strip (4 Factual Badges) -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+          <div class="rounded-2xl bg-white/8 border border-white/15 px-4 py-3 backdrop-blur-sm">
+            <div class="text-goldLight text-[11px] font-bold uppercase tracking-wide">Model Lisensi</div>
+            <div class="text-sm font-bold text-white mt-0.5">Sekali Bayar (Jual Putus)</div>
+          </div>
+          <div class="rounded-2xl bg-white/8 border border-white/15 px-4 py-3 backdrop-blur-sm">
+            <div class="text-goldLight text-[11px] font-bold uppercase tracking-wide">Kapasitas Jujur</div>
+            <div class="text-sm font-bold text-white mt-0.5">Nyaman 200–300 Peserta/Sesi <span class="text-emerald-200 font-medium text-xs block">(Ribuan Akun Terdaftar)</span></div>
+          </div>
+          <div class="rounded-2xl bg-white/8 border border-white/15 px-4 py-3 backdrop-blur-sm">
+            <div class="text-goldLight text-[11px] font-bold uppercase tracking-wide">UMANA Shield Max</div>
+            <div class="text-sm font-bold text-white mt-0.5">Anti-Floating App &amp; Keyboard AI</div>
+          </div>
+          <div class="rounded-2xl bg-white/8 border border-white/15 px-4 py-3 backdrop-blur-sm">
+            <div class="text-goldLight text-[11px] font-bold uppercase tracking-wide">Kepemilikan Penuh</div>
+            <div class="text-sm font-bold text-white mt-0.5">White-Label Logo &amp; Server Mandiri Lembaga</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 3-TAB PRODUCT SHOWCASE -->
+      <div class="mt-12 max-w-5xl mx-auto">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-4" role="tablist">
+          <button
+            type="button"
+            data-preview-tab="pimpinan"
+            class="preview-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-goldLight text-emeraldRoyal shadow-md"
+          >
+            1. Dasbor Pimpinan &amp; Bank Dalil
+          </button>
+          <button
+            type="button"
+            data-preview-tab="proktor"
+            class="preview-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15"
+          >
+            2. Monitor Proktor &amp; Kartu Kronologi
+          </button>
+          <button
+            type="button"
+            data-preview-tab="santri"
+            class="preview-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15"
+          >
+            3. Ruang Ujian Santri &amp; Shield Max
+          </button>
+        </div>
+
+        <!-- App Browser Frame -->
+        <div class="rounded-3xl bg-slate-900/90 p-2 sm:p-3 border border-goldLight/30 shadow-2xl shadow-black/40">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950/90 rounded-t-2xl border-b border-white/10">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+            </div>
+            <div class="px-3 py-1 rounded-lg bg-white/10 text-[11px] font-medium text-emerald-100/90 truncate max-w-[210px] sm:max-w-xs">
+              https://umana-cbt-demo.pages.dev
+            </div>
+            <span class="text-[11px] font-bold text-goldLight hidden sm:inline">UMANA Shield Max v3.0</span>
+          </div>
+
+          <div class="bg-mintSoft text-slateDeep rounded-b-2xl p-4 sm:p-6 min-h-[370px]">
+            <!-- TAB 1: DASBOR PIMPINAN & BANK DALIL -->
+            <div id="tab-pimpinan" class="preview-panel animate-fade-slide">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-3 rounded-2xl bg-emeraldRoyal text-white p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center gap-2.5 pb-3 border-b border-white/15">
+                      <div class="w-8 h-8 rounded-lg bg-white text-emeraldRoyal font-arab font-bold text-lg flex items-center justify-center">أ</div>
+                      <div class="min-w-0">
+                        <div class="text-xs font-extrabold truncate">UMANA Demo Academy</div>
+                        <div class="text-[10px] text-goldLight font-bold">PANEL SUPERADMIN</div>
+                      </div>
+                    </div>
+                    <div class="mt-3 space-y-1.5 text-xs">
+                      <div class="px-2.5 py-2 rounded-lg bg-white/15 font-bold text-goldLight">Beranda &amp; Ringkasan</div>
+                      <div class="px-2.5 py-1.5 text-emerald-100/80">White-Label Lembaga</div>
+                      <div class="px-2.5 py-1.5 text-emerald-100/80">Bank Soal (3 Lapis)</div>
+                      <div class="px-2.5 py-1.5 text-emerald-100/80">Jadwal &amp; Token Ujian</div>
+                      <div class="px-2.5 py-1.5 text-emerald-100/80">Monitor Proktor Live</div>
+                    </div>
+                  </div>
+                  <div class="mt-4 pt-2 border-t border-white/10 text-[10px] text-emerald-200/70">Powered by UMANA Digital • v3.0</div>
+                </div>
+
+                <div class="md:col-span-9 space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2 rounded-2xl bg-gradient-to-br from-emeraldRoyal to-emeraldDeep text-white p-4">
+                      <div class="flex flex-wrap gap-1.5 mb-2">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15">TA 2026/2027 (Ganjil)</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-goldRoyal/30 text-goldLight">Anti-Sleep Aktif</span>
+                      </div>
+                      <div class="text-base sm:text-lg font-extrabold">Selamat Pagi, Pimpinan Lembaga</div>
+                      <p class="text-xs text-emerald-100/85 mt-1">Seluruh layanan evaluasi lembaga aktif berkecepatan tinggi dengan keamanan sesi tunggal.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white border border-slate-200 p-4 flex flex-col justify-center items-center text-center">
+                      <div class="w-14 h-14 rounded-full border-4 border-emeraldDeep flex items-center justify-center font-extrabold text-emeraldDeep text-sm">100%</div>
+                      <div class="text-xs font-extrabold text-slateDeep mt-2">RLS 3 Lapis • Siap</div>
+                      <div class="text-[11px] text-emerald-700 font-semibold">Lulus Audit Pra-Tayang</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="rounded-2xl bg-white border border-slate-200 p-4">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slateMuted">Status Server Lembaga</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">● Terkunci Aman</span>
+                      </div>
+                      <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2 rounded-xl bg-slate-50">
+                          <div class="text-sm font-extrabold text-emeraldRoyal">3</div>
+                          <div class="text-[10px] text-slateMuted">Unit Aktif</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50">
+                          <div class="text-sm font-extrabold text-emeraldRoyal">840</div>
+                          <div class="text-[10px] text-slateMuted">Akun Santri</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-slate-50">
+                          <div class="text-sm font-extrabold text-emerald-600">0</div>
+                          <div class="text-[10px] text-slateMuted">Bocor Kunci</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-ivoryWarm border border-goldRoyal/40 p-4 flex flex-col justify-between">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-goldRoyal/20 text-amber-900">Pakta Integritas</span>
+                        <span class="text-[10px] text-slateMuted font-semibold">HR. Muslim</span>
+                      </div>
+                      <div dir="rtl" class="font-arab text-2xl text-emeraldRoyal font-bold text-right leading-relaxed">
+                        مَنْ غَشَّنَا فَلَيْسَ مِنَّا
+                      </div>
+                      <p class="text-xs text-slate-700 font-medium italic mt-1">
+                        "Barang siapa yang menipu (curang), maka ia bukan termasuk golongan kami."
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: MONITOR PROKTOR & KARTU KRONOLOGI -->
+            <div id="tab-proktor" class="preview-panel hidden animate-fade-slide">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-6 rounded-2xl bg-white border border-slate-200 p-4">
+                  <div class="flex items-center justify-between mb-3">
+                    <div>
+                      <div class="text-sm font-extrabold text-slateDeep">Monitor Proktor Live</div>
+                      <div class="text-[11px] text-slateMuted">Auto-refresh 15 dtk • Peserta terkunci otomatis di atas</div>
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">● Live</span>
+                  </div>
+
+                  <div class="space-y-2.5">
+                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-extrabold text-slateDeep">Fulan bin Fulan <span class="text-slateMuted font-normal">• Kls 8A</span></div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">Terkunci</span>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Integritas 52/100</span>
+                        </div>
+                      </div>
+                      <span class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emeraldDeep text-white shrink-0">Buka Kunci</span>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-extrabold text-slateDeep">Aisyah Rahmah <span class="text-slateMuted font-normal">• Kls 8A</span></div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">Mengerjakan (28/40)</span>
+                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Integritas 98/100</span>
+                        </div>
+                      </div>
+                      <span class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-emeraldSoft text-emeraldDeep shrink-0">Sapa</span>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                      <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Teguran Senyap 1-ke-1 ke HP Santri</div>
+                      <p class="text-xs text-amber-950 mt-0.5">"Tetap tenang ya Nak, fokus pada layar ujianmu sendiri dan percaya pada kemampuanmu."</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-6 rounded-2xl bg-white border-2 border-emeraldDeep/25 p-4 shadow-sm">
+                  <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                    <div>
+                      <div class="text-sm font-extrabold text-emeraldRoyal">Kartu Kronologi Buka Kunci</div>
+                      <div class="text-[11px] text-slateMuted">Bukti objektif Kotak Hitam sebelum reset kunci</div>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-rose-100 text-rose-700">Fulan (8A)</span>
+                  </div>
+
+                  <div class="mt-3 space-y-2">
+                    <div class="p-2.5 rounded-xl bg-rose-50/80 border-l-4 border-rose-600 text-xs">
+                      <div class="flex justify-between font-bold text-slateDeep">
+                        <span>08:17:40 — Pindah Aplikasi</span>
+                        <span class="text-rose-700">38 detik • Soal #11</span>
+                      </div>
+                      <div class="text-[11px] text-slateMuted mt-0.5">Keluar dari layar ujian melebihi batas toleransi.</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-amber-50/90 border-l-4 border-amber-500 text-xs">
+                      <div class="flex justify-between font-bold text-slateDeep">
+                        <span>08:20:15 — Indikasi Floating App</span>
+                        <span class="text-amber-800">19 detik • Soal #12</span>
+                      </div>
+                      <div class="text-[11px] text-slateMuted mt-0.5">Fokus layar terputus • Sesi terkunci otomatis.</div>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-semibold text-slateMuted">Kategori: <strong class="text-slateDeep">Peringatan &amp; Pembinaan</strong></span>
+                    <span class="text-[11px] font-bold px-3 py-1.5 rounded-lg bg-emeraldDeep text-white">Konfirmasi Buka Kunci</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: RUANG UJIAN SANTRI & SHIELD MAX -->
+            <div id="tab-santri" class="preview-panel hidden animate-fade-slide">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-5 space-y-3">
+                  <div class="rounded-2xl bg-white border border-slate-200 p-4">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-emeraldDeep mb-2">Gerbang 3 Ikrar Pakta Integritas</div>
+                    <div class="space-y-2 text-xs text-slate-700">
+                      <div class="flex items-start gap-2"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>Amanah Ilmu:</strong> Mengerjakan mandiri tanpa AI/catatan.</span></div>
+                      <div class="flex items-start gap-2"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>Hormat Guru:</strong> Memilih nilai jujur yang berkah.</span></div>
+                      <div class="flex items-start gap-2"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>Muraqabatullah:</strong> Sadar Allah SWT Maha Melihat.</span></div>
+                    </div>
+                  </div>
+                  <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-900">Jeda Muhasabah 5 Detik</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">QS. Al-Alaq: 14</span>
+                    </div>
+                    <div dir="rtl" class="font-arab text-xl text-emeraldRoyal font-bold text-right mt-1">أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ</div>
+                    <div class="text-[11px] text-amber-950 mt-1">Tombol kembali terkunci 5 detik untuk merenung sebelum melanjutkan.</div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7 rounded-2xl bg-white border border-slate-200 p-4 relative overflow-hidden mockup-watermark">
+                  <div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-[0.07] -rotate-12 select-none">
+                    <span class="text-xl sm:text-2xl font-extrabold text-emeraldRoyal tracking-widest">ABDULLAH • NISN 009182 • 7A</span>
+                  </div>
+                  <div class="relative z-10">
+                    <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                      <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emeraldSoft text-emeraldDeep">Soal 11 dari 40 • PG</span>
+                      <div class="flex items-center gap-2 text-[11px] font-bold">
+                        <span class="text-emerald-700">● Tersimpan aman</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-emeraldRoyal text-white">54:18</span>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 space-y-3">
+                      <div dir="rtl" class="font-arab text-2xl text-slateDeep font-bold text-right">
+                        مَا حُكْمُ النُّونِ السَّاكِنَةِ إِذَا لَقِيَتْ حَرْفَ الْبَاءِ؟
+                      </div>
+                      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                        <strong>Dukungan Rumus Matematika (KaTeX):</strong> Tentukan akar persamaan <span class="font-serif italic font-bold text-emeraldRoyal bg-emeraldSoft/60 px-1.5 py-0.5 rounded">2x&sup2; + &frac34;x &minus; 5 = 0</span> secara tepat.
+                      </div>
+                      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                        <div class="p-2.5 rounded-xl border-2 border-emeraldDeep bg-emeraldSoft/50 text-emeraldRoyal">A. Iqlab (إقلاب)</div>
+                        <div class="p-2.5 rounded-xl border border-slate-200 bg-white text-slateMuted">B. Idgham Bighunnah</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MASALAH NYATA VS SOLUSI KOLABORATIF ==================== -->
+  <section class="py-16 md:py-24 bg-white border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-goldDark">Kolaborasi Teknologi &amp; Pengawasan</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-emeraldRoyal tracking-tight">Teknologi Tidak Menggantikan Guru — Ia Menjaga Wibawa Pengawas</h2>
+        <p class="mt-3 text-slateMuted text-sm sm:text-base">UMANA CBT hadir secara realistis: menutup celah kecurangan digital dan menyajikan bukti objektif agar pengawas ruang dapat membina kejujuran santri dengan tenang.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Tantangan -->
+        <div class="rounded-3xl bg-rose-50/50 border border-rose-200/80 p-6 sm:p-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold mb-4">
+            &#10007; Tantangan Ujian Digital Hari Ini
+          </div>
+          <h3 class="text-xl font-extrabold text-slateDeep mb-5">Celah Curang Modern &amp; Beban Biaya Berulang</h3>
+          <ul class="space-y-4 text-sm text-slate-700">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold shrink-0 mt-0.5">&#10007;</span>
+              <span><strong>Floating ChatGPT &amp; Keyboard AI:</strong> Santri mudah membuka jendela mengambang atau panel AI di papan ketik tanpa terdeteksi alarm sederhana.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold shrink-0 mt-0.5">&#10007;</span>
+              <span><strong>Alasan Palsu Saat Minta Buka Kunci:</strong> Tanpa catatan durasi detik, pengawas sulit membedakan kepencet notifikasi dengan keluar membuka aplikasi lain.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold shrink-0 mt-0.5">&#10007;</span>
+              <span><strong>Beban Beli Server Fisik Rp20–35 Juta:</strong> Harus membeli komputer server, UPS, instalasi LAN, dan rawan macet saat listrik padam.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold shrink-0 mt-0.5">&#10007;</span>
+              <span><strong>Tagihan Langganan per Siswa Tiap Semester:</strong> Membebani bendahara sekolah dan menimbulkan kekhawatiran sistem mati saat lupa perpanjang.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Solusi UMANA -->
+        <div class="rounded-3xl bg-emeraldSoft/60 border-2 border-emeraldDeep p-6 sm:p-8 shadow-lg shadow-emeraldDeep/5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep text-goldLight text-xs font-extrabold mb-4">
+            &#10003; Solusi UMANA CBT v3.0
+          </div>
+          <h3 class="text-xl font-extrabold text-emeraldRoyal mb-5">Bukti Objektif, Tenang di Lapangan, &amp; Milik Sendiri</h3>
+          <ul class="space-y-4 text-sm text-slate-700">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white flex items-center justify-center font-bold shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>UMANA Shield Max Adaptif iOS &amp; Android:</strong> Sensor fokus aktif menangkap pindah tab, <em>floating app</em>, <em>split-screen</em>, blokir paste, serta radar lonjakan ketik <em>keyboard AI</em>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white flex items-center justify-center font-bold shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>Kartu Kronologi Detik &amp; Teguran Senyap 1-ke-1:</strong> Menampilkan jam, nomor soal, dan durasi detik secara objektif sebelum buka kunci, plus pesan pribadi sopan ke HP santri.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white flex items-center justify-center font-bold shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>Arsitektur Cloud &amp; PWA + Pengaman Anti-Sleep:</strong> Hemat kuota, ringan di HP lama, tahan sinyal goyang (<em>Offline Cache</em>), dan otomatis terjaga aktif tiap 3 hari.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emeraldDeep text-white flex items-center justify-center font-bold shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>Lisensi Jual Putus Milik Lembaga:</strong> Sekali bayar, akun server atas nama resmi sekolah, bebas dipakai selamanya tanpa biaya langganan tahunan.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 6 PILAR MASTERPIECE UMANA CBT v3.0 ==================== -->
+  <section id="keunggulan" class="py-16 md:py-24 bg-ivoryWarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-goldDark">Spesifikasi Lengkap</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-emeraldRoyal tracking-tight">6 Pilar Masterpiece UMANA CBT v3.0</h2>
+        <p class="mt-3 text-slateMuted text-sm sm:text-base">Setiap lembaga langsung menerima 100% fitur utuh tanpa pemotongan keamanan — dirancang khusus untuk kebutuhan nyata Madrasah, Pesantren, dan Sekolah Islam.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Pilar 1 -->
+        <div class="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-sm hover:shadow-md hover:border-emeraldDeep/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldSoft text-emeraldDeep flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-emeraldRoyal">1. UMANA Shield Max (Adaptif iOS &amp; Android)</h3>
+          <p class="mt-2 text-sm text-slateMuted leading-relaxed">Sensor pindah tab, <em>floating app</em>, <em>split-screen</em>, watermark nama+NISN melayang, anti-paste &amp; deteksi lonjakan ketik <em>keyboard AI</em>, serta kunci 1 akun = 1 perangkat.</p>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-sm hover:shadow-md hover:border-emeraldDeep/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-emeraldRoyal">2. Kotak Hitam &amp; Kartu Kronologi Buka Kunci</h3>
+          <p class="mt-2 text-sm text-slateMuted leading-relaxed">Merekam jam pasti, jenis kejadian, durasi detik, dan nomor soal. Proktor membina santri dengan data objektif tanpa perlu marah atau menuduh — langsung masuk Berita Acara.</p>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-sm hover:shadow-md hover:border-emeraldDeep/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldSoft text-emeraldDeep flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-emeraldRoyal">3. Pendidikan Karakter &amp; Wibawa Moral</h3>
+          <p class="mt-2 text-sm text-slateMuted leading-relaxed">Gerbang 3 Ikrar Pakta Integritas, Bank Dalil Arab berharakat, Jeda Muhasabah 5 detik saat pelanggaran, serta Teguran Senyap 1-ke-1 langsung ke layar HP santri.</p>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-sm hover:shadow-md hover:border-emeraldDeep/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 12h4l3-9 5 18 3-9h5"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-emeraldRoyal">4. Kokpit Anti-Panik &amp; Panel Darurat Proktor</h3>
+          <p class="mt-2 text-sm text-slateMuted leading-relaxed">3 Profil Keamanan 1-klik (Latihan / Standar Madrasah / Benteng Maksimal), Asisten Pra-Terbang Tim IT, serta tombol darurat Mode Toleran Live &amp; Tambah Waktu Massal (+5/+10/+15 mnt).</p>
+        </div>
+
+        <!-- Pilar 5 -->
+        <div class="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-sm hover:shadow-md hover:border-emeraldDeep/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldSoft text-emeraldDeep flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-emeraldRoyal">5. Siap Kurikulum Madrasah &amp; Pesantren</h3>
+          <p class="mt-2 text-sm text-slateMuted leading-relaxed">Mendukung penuh Arab RTL (font Amiri), rumus Matematika/IPA (KaTeX), 6 tipe soal (termasuk Esai dengan sakelar Foto Esai opsional), Smart Paste Word/AI, Berita Acara A4, Leger KKM Excel/PDF, Analisis Butir &amp; TP, hingga Cetak Kartu Ujian A4.</p>
+        </div>
+
+        <!-- Pilar 6 -->
+        <div class="rounded-3xl bg-white border border-slate-200/90 p-6 shadow-sm hover:shadow-md hover:border-emeraldDeep/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-emeraldRoyal">6. Kapasitas Jujur &amp; Siap Tumbuh (Scalable)</h3>
+          <p class="mt-2 text-sm text-slateMuted leading-relaxed">Menampung ribuan akun santri terdaftar. Infrastruktur standar (tanpa sewa bulanan + Anti-Sleep otomatis) nyaman untuk &plusmn;200–300 peserta/sesi bergelombang. Tersedia opsi Upgrade Server Pro kapan saja untuk ujian serentak massal (&gt;350 peserta di jam yang sama).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. KALKULATOR TRANSPARANSI BIAYA PER SANTRI ==================== -->
+  <section id="simulasi" class="py-16 md:py-24 bg-white border-y border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-goldDark">Simulasi Anggaran Transparan</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-emeraldRoyal tracking-tight">Kalkulator Transparansi Biaya per Santri</h2>
+        <p class="mt-3 text-slateMuted text-sm sm:text-base">Hitung biaya efektif per santri untuk pemakaian 3 tahun tanpa biaya langganan tahunan, serta estimasi penghematan biaya cetak kertas soal.</p>
+      </div>
+
+      <div class="rounded-3xl bg-ivoryWarm border border-emeraldRoyal/15 p-6 sm:p-8 shadow-lg shadow-emeraldRoyal/5">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end pb-7 border-b border-slate-200">
+          <!-- Slider Jumlah Santri -->
+          <div class="md:col-span-6">
+            <div class="flex items-center justify-between mb-2">
+              <label for="calcSlider" class="text-sm font-bold text-slate-700">Jumlah Santri di Lembaga</label>
+              <span id="calcSantriLabel" class="text-2xl font-extrabold text-emeraldRoyal">300 Santri</span>
+            </div>
+            <input id="calcSlider" type="range" min="100" max="1500" step="50" value="300" class="umana-slider" />
+            <div class="flex justify-between text-[11px] font-semibold text-slateMuted mt-1.5">
+              <span>100</span>
+              <span>300</span>
+              <span>600</span>
+              <span>1.000</span>
+              <span>1.500 Santri</span>
+            </div>
+          </div>
+
+          <!-- Pilih Paket -->
+          <div class="md:col-span-6">
+            <label for="calcPaket" class="block text-sm font-bold text-slate-700 mb-2">Pilih Paket Lisensi (Jual Putus)</label>
+            <select id="calcPaket" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-emeraldRoyal focus:outline-none focus:ring-2 focus:ring-emeraldDeep">
+              <option value="2500000" selected>Unit Sekolah — Mitra Perintis (Rp 2.500.000)</option>
+              <option value="3500000">Unit Sekolah — Harga Normal (Rp 3.500.000)</option>
+              <option value="4500000">Yayasan All-in-One — Mitra Perintis (Rp 4.500.000)</option>
+              <option value="6000000">Yayasan All-in-One — Harga Normal (Rp 6.000.000)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+          <div class="rounded-2xl bg-white border border-slate-200 p-5">
+            <div class="text-xs font-bold text-slateMuted">Biaya Sekali Bayar per Santri</div>
+            <div id="outOncePerSantri" class="text-2xl font-extrabold text-emeraldRoyal mt-1.5">Rp 8.333</div>
+            <div class="text-[11px] text-slateMuted mt-1">Hanya 1 kali di awal, tanpa iuran tahunan</div>
+          </div>
+
+          <div class="rounded-2xl bg-amber-50/90 border border-amber-200 p-5">
+            <div class="text-xs font-bold text-amber-900">Rata-Rata per Santri / Tahun (3 Tahun)</div>
+            <div id="outThreeYearPerSantri" class="text-2xl font-extrabold text-amber-900 mt-1.5">Rp 2.778 / thn</div>
+            <div class="text-[11px] font-semibold text-amber-800 mt-1">Tanpa langganan untuk pemakaian 3 tahun</div>
+          </div>
+
+          <div class="rounded-2xl bg-emeraldDeep text-white p-5 shadow-md shadow-emeraldDeep/20">
+            <div class="text-xs font-bold text-goldLight">Estimasi Hemat Kertas &amp; Fotokopi (3 Thn)</div>
+            <div id="outPaperSavings" class="text-2xl font-extrabold text-white mt-1.5">Rp 15.500.000</div>
+            <div class="text-[11px] text-emerald-100 mt-1">*Estimasi pembanding cetak kertas Rp20rb/santri/thn</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SKEMA HARGA JUAL PUTUS ==================== -->
+  <section id="harga" class="py-16 md:py-24 bg-ivoryWarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-goldDark">Tanpa Biaya Langganan Tahunan</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-emeraldRoyal tracking-tight">Skema Harga Jual Putus — Milik Lembaga Selamanya</h2>
+        <p class="mt-3 text-slateMuted text-sm sm:text-base">Satu kali investasi yang wajar dan transparan. Seluruh fitur <strong>UMANA CBT v3.0</strong> terbuka penuh tanpa pemotongan.</p>
+      </div>
+
+      <!-- Program Mitra Perintis Banner -->
+      <div class="mb-10 rounded-2xl bg-gradient-to-r from-amber-50 via-ivoryWarm to-amber-50 border-2 border-goldRoyal/60 p-4 sm:p-5 text-center shadow-sm">
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-amber-950 uppercase tracking-wide">
+          <span>&#9733; PROGRAM MITRA PERINTIS — KHUSUS 5 LEMBAGA PERTAMA &#9733;</span>
+        </div>
+        <p class="text-xs sm:text-sm text-amber-900 mt-1">
+          Potongan hingga <strong>Rp1.500.000</strong> dari harga normal. Syarat terbuka: bersedia memberikan testimoni resmi setelah ujian perdana sukses &amp; izin pencantuman nama lembaga sebagai mitra pengguna.
+        </p>
+      </div>
+
+      <!-- 2 Pricing Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <!-- Card 1: Unit Sekolah -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emeraldSoft text-emeraldDeep">1 Unit Pendidikan</span>
+            <h3 class="text-2xl font-extrabold text-emeraldRoyal mt-3">UMANA Unit Sekolah</h3>
+            <p class="text-sm text-slateMuted mt-1">Untuk 1 Unit (MTs / MA / SMP / SMA / Pesantren).</p>
+
+            <div class="mt-6 pb-6 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-400 line-through">Rp 3.500.000</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Hemat Rp1.000.000 (28,6%)</span>
+              </div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-emeraldRoyal mt-1">Rp 2.500.000</div>
+              <div class="text-xs font-semibold text-emerald-700 mt-1.5">Harga Mitra Perintis • <strong>Sekali Bayar, Milik Selamanya</strong></div>
+              <div class="text-xs text-slateMuted mt-1">Termin ringan: DP 50% (Rp1.250.000) + Pelunasan 50% setelah siap pakai.</div>
+            </div>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>Lisensi Jual Putus:</strong> Bebas pakai selamanya tanpa biaya langganan tahunan.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>Akun Server &amp; Database Milik Resmi Sekolah</strong> + pengaman <em>Anti-Sleep</em> otomatis tiap 3 hari.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>White-Label Penuh:</strong> Logo, nama, warna tema, &amp; kop resmi lembaga.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>Seluruh Fitur UMANA CBT v3.0 &amp; PWA</strong> (tanpa potong fitur).</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>Setup &amp; Impor Data Awal:</strong> Data guru, kelas, &amp; santri dibantu terima beres.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>1x Pelatihan Online Guru &amp; Proktor (90 mnt)</strong> + Paket SOP PDF 1 Halaman.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">&#10003;</span><span><strong>Garansi Teknis &amp; Pendampingan WA Ujian Perdana</strong> (6 bulan / 1 semester).</span></li>
+            </ul>
+          </div>
+
+          <a
+            href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20lembaga%20kami%20ingin%20mengambil%20Kuota%20Mitra%20Perintis%20UMANA%20Unit%20Sekolah%20(Rp2.500.000%20Jual%20Putus)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 w-full py-3.5 px-6 rounded-2xl text-center font-extrabold text-white bg-emeraldDeep hover:bg-emeraldRoyal transition shadow-md shadow-emeraldDeep/20 block"
+          >
+            Ambil Kuota Perintis Unit &rarr;
+          </a>
+        </div>
+
+        <!-- Card 2: Yayasan All-in-One -->
+        <div class="rounded-3xl bg-white border-2 border-goldRoyal p-7 sm:p-8 flex flex-col justify-between shadow-xl shadow-goldRoyal/10 relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1 rounded-full gold-gradient text-emeraldRoyal text-[11px] font-extrabold tracking-wider uppercase shadow-md">
+            PALING HEMAT UNTUK YAYASAN
+          </div>
+
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900">2 s.d. 4 Unit dalam 1 Yayasan</span>
+            <h3 class="text-2xl font-extrabold text-emeraldRoyal mt-3">UMANA Yayasan All-in-One</h3>
+            <p class="text-sm text-slateMuted mt-1">Terintegrasi 1 atap (mis. MTs + MA + SMK / Putra &amp; Putri).</p>
+
+            <div class="mt-6 pb-6 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-400 line-through">Rp 6.000.000</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Hemat Rp1.500.000 (25%)</span>
+              </div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-emeraldRoyal mt-1">Rp 4.500.000</div>
+              <div class="text-xs font-semibold text-amber-800 mt-1.5">Harga Mitra Perintis • <strong>Sekali Bayar untuk Semua Unit</strong></div>
+              <div class="text-xs text-slateMuted mt-1">Tambahan unit ke-5 dst hanya Rp1.250.000/unit • Termin DP 50% + Pelunasan 50%.</div>
+            </div>
+
+            <ul class="mt-6 space-y-3 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Semua Fasilitas Unit Sekolah</strong> untuk 2 hingga 4 unit sekaligus (Jual Putus).</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Panel Superadmin Yayasan:</strong> Pantau seluruh unit dari 1 atap secara praktis.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Kop Dokumen Otomatis Beda Tiap Unit:</strong> Berita Acara, Leger, &amp; Kartu Ujian.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Isolasi Database &amp; Keamanan RLS 3 Lapis</strong> per unit pendidikan.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Setup &amp; Impor Data Seluruh Unit</strong> terima beres + pengaman Anti-Sleep.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>2x Sesi Pelatihan Online</strong> lintas unit (Tim IT/Proktor &amp; Guru) + SOP Cetak.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Garansi Teknis &amp; Pendampingan Prioritas</strong> 1 semester perdana.</span></li>
+            </ul>
+          </div>
+
+          <a
+            href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20kami%20ingin%20konsultasi%20Paket%20UMANA%20Yayasan%20All-in-One%20(Mitra%20Perintis%20Rp4.500.000%20Jual%20Putus)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 w-full py-3.5 px-6 rounded-2xl text-center font-extrabold text-emeraldRoyal gold-gradient hover:brightness-105 transition shadow-md shadow-goldRoyal/25 block"
+          >
+            Konsultasi Paket Yayasan &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Sub-Block: Simulasi Gratis & Program Referral Rp200.000 -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-white border border-emeraldRoyal/15 p-5 sm:p-6 flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emeraldDeep bg-emeraldSoft px-2.5 py-1 rounded-full">Uji Nyata Tanpa Risiko</span>
+            <h4 class="text-base font-extrabold text-emeraldRoyal mt-2.5">Simulasi Nyata 1 Kelas Gratis (7 Hari)</h4>
+            <p class="text-xs sm:text-sm text-slateMuted mt-1 leading-relaxed">
+              Masih ingin membuktikan langsung di kelas? Uji bersama Waka Kurikulum &amp; santri di server demo kami selama 7 hari sebelum menandatangani MoU.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20kami%20ingin%20mencoba%20Simulasi%20Nyata%201%20Kelas%20Gratis%20(7%20Hari)%20UMANA%20CBT%20v3.0."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-extrabold text-emeraldDeep hover:underline"
+          >
+            Ajukan Simulasi Gratis via WA &rarr;
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-goldRoyal/40 p-5 sm:p-6 flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-1 rounded-full">Apresiasi KKM / MGMP / Pendidik</span>
+            <h4 class="text-base font-extrabold text-emeraldRoyal mt-2.5">Program Apresiasi Referral — Rp 200.000 / Lembaga</h4>
+            <p class="text-xs sm:text-sm text-slateMuted mt-1 leading-relaxed">
+              Tanda terima kasih resmi sebesar <strong>Rp200.000 per lembaga yang berhasil aktivasi (closing)</strong> bagi rekan guru, operator, atau pengurus KKM/MGMP yang merekomendasikan UMANA CBT.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20saya%20ingin%20bergabung%20Program%20Apresiasi%20Referral%20UMANA%20CBT%20v3.0."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-extrabold text-amber-800 hover:underline"
+          >
+            Daftar Mitra Referral via WA &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. TRANSPARANSI LAYANAN TAMBAHAN (ON-DEMAND) ==================== -->
+  <section id="layanan-tambahan" class="py-16 md:py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-goldDark">Bebas Biaya Tersembunyi</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-emeraldRoyal tracking-tight">Layanan Tambahan Opsional (On-Demand)</h2>
+        <p class="mt-2.5 text-slateMuted text-sm sm:text-base">
+          Setelah masa garansi &amp; pendampingan perdana (6 bulan) selesai, biaya tahunan lembaga adalah <strong class="text-emeraldRoyal">Rp 0</strong> apabila sudah mandiri. Biaya berikut hanya berlaku jika lembaga sewaktu-waktu meminta bantuan tambahan:
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-emeraldRoyal text-white">
+              <th class="py-3.5 px-5 font-bold">Layanan Tambahan (Opsional)</th>
+              <th class="py-3.5 px-5 font-bold whitespace-nowrap">Tarif Transparan</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <tr>
+              <td class="py-3.5 px-5 text-slate-700"><strong>Standby VIP Teknis &amp; Proktor Hari-H</strong> (untuk pekan ujian semester berikutnya)</td>
+              <td class="py-3.5 px-5 font-extrabold text-emeraldRoyal whitespace-nowrap">Rp 350.000 / pekan ujian</td>
+            </tr>
+            <tr class="bg-mintSoft/60">
+              <td class="py-3.5 px-5 text-slate-700"><strong>Pelatihan Ulang Online Operator / Guru Baru</strong> (90 menit live)</td>
+              <td class="py-3.5 px-5 font-extrabold text-emeraldRoyal whitespace-nowrap">Rp 300.000 / sesi</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 text-slate-700">
+                <strong>Bantuan Setup Upgrade Server Pro</strong> (jika lembaga butuh &gt;350 peserta serentak di 1 jam yang sama)
+                <div class="text-xs text-slateMuted mt-0.5">*Tagihan riil Supabase Pro (&plusmn;Rp400.000/bln) dibayar langsung oleh sekolah hanya pada bulan ujian.</div>
+              </td>
+              <td class="py-3.5 px-5 font-extrabold text-emeraldRoyal whitespace-nowrap">Rp 250.000 jasa setup</td>
+            </tr>
+            <tr class="bg-mintSoft/60">
+              <td class="py-3.5 px-5 text-slate-700"><strong>Permintaan Fitur Khusus / Upgrade Versi Mayor (v4.0)</strong></td>
+              <td class="py-3.5 px-5 font-extrabold text-emeraldRoyal whitespace-nowrap">Sesuai kesepakatan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Honest Scope Note -->
+      <div class="mt-5 rounded-2xl bg-ivoryWarm border border-emeraldRoyal/15 px-5 py-4 text-xs sm:text-sm text-slateMuted leading-relaxed">
+        <strong class="text-emeraldRoyal">Catatan Ruang Lingkup Jujur:</strong> Paket aktivasi mencakup pemasangan sistem, impor akun pengguna (guru/kelas/santri), dan pelatihan. Adapun penyusunan atau pengetikan naskah butir soal dilakukan oleh guru masing-masing dengan bantuan fitur <em>Smart Paste Word/Docs</em> dan <em>Generator Prompt AI</em> yang sudah tersedia di dalam sistem.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. ALUR IMPLEMENTASI 4 LANGKAH & FAQ ==================== -->
+  <section id="faq" class="py-16 md:py-24 bg-ivoryWarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 4 Langkah Cepat -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-goldDark">Alur Kerja Rapi</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-emeraldRoyal tracking-tight">4 Langkah Cepat Implementasi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-goldLight font-extrabold flex items-center justify-center text-sm mb-3">01</div>
+          <h3 class="font-extrabold text-emeraldRoyal text-base">Uji Demo &amp; Konsultasi</h3>
+          <p class="text-xs text-slateMuted mt-1.5 leading-relaxed">Coba langsung fitur anti-floating app, kartu kronologi, &amp; berita acara bersama pimpinan/tim IT.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-goldLight font-extrabold flex items-center justify-center text-sm mb-3">02</div>
+          <h3 class="font-extrabold text-emeraldRoyal text-base">MoU &amp; Pengiriman Data</h3>
+          <p class="text-xs text-slateMuted mt-1.5 leading-relaxed">Penandatanganan MoU resmi, DP 50%, &amp; pengiriman logo, daftar mapel, guru, serta Excel santri.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-goldLight font-extrabold flex items-center justify-center text-sm mb-3">03</div>
+          <h3 class="font-extrabold text-emeraldRoyal text-base">Instalasi White-Label &amp; Anti-Sleep</h3>
+          <p class="text-xs text-slateMuted mt-1.5 leading-relaxed">Pemasangan portal berlogo lembaga di akun resmi sekolah, impor data, &amp; aktivasi Anti-Sleep.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-emeraldDeep text-goldLight font-extrabold flex items-center justify-center text-sm mb-3">04</div>
+          <h3 class="font-extrabold text-emeraldRoyal text-base">Pelatihan &amp; Siap Ujian</h3>
+          <p class="text-xs text-slateMuted mt-1.5 leading-relaxed">Pelatihan online Guru &amp; Proktor, serah terima SOP 1 Halaman, &amp; pendampingan ujian perdana.</p>
+        </div>
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-emeraldRoyal">Pertanyaan yang Sering Diajukan (FAQ)</h3>
+        </div>
+
+        <div class="space-y-3" id="faqList">
+          <div class="faq-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-emeraldRoyal">
+              <span>Apakah benar-benar tanpa biaya langganan tahunan?</span>
+              <span class="faq-icon text-xl font-bold text-goldDark transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slateMuted leading-relaxed">
+              <strong>Ya, 100% Jual Putus.</strong> Akun server Cloudflare Pages dan database Supabase dibuat langsung atas nama email resmi sekolah sendiri, ditambah pemasangan otomatisasi <strong>Anti-Sleep setiap 3 hari</strong> agar database tetap aktif sepanjang tahun tanpa iuran tahunan ke pengembang.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-emeraldRoyal">
+              <span>Bagaimana jika jumlah santri kami lebih dari 300 atau 1.000 orang?</span>
+              <span class="faq-icon text-xl font-bold text-goldDark transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slateMuted leading-relaxed">
+              <strong>Akun terdaftar bisa ribuan santri.</strong> Untuk tetap menikmati biaya server Rp0, lembaga cukup membagi jadwal menjadi sesi bergelombang (&plusmn;200–300 peserta per sesi). Namun, jika lembaga ingin menggelar ujian serentak massal (&gt;350 peserta di jam yang sama), server dapat di-<em>upgrade</em> ke <strong>Supabase Pro</strong> khusus pada bulan ujian saja.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-emeraldRoyal">
+              <span>Apakah HP iPhone (iOS) dan HP Android lama bisa dipakai?</span>
+              <span class="faq-icon text-xl font-bold text-goldDark transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slateMuted leading-relaxed">
+              <strong>Bisa dan sangat ringan.</strong> UMANA CBT v3.0 berbasis web <strong>PWA (Progressive Web App)</strong> sehingga tidak wajib mengunduh APK dari Play Store. Sensor keamanan kami adaptif lintas perangkat: layar penuh aktif di Android &amp; Laptop, dan otomatis menyesuaikan aturan Safari di iPhone/iPad tanpa error.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-emeraldRoyal">
+              <span>Apakah UMANA menjamin 100% tidak ada yang menyontek?</span>
+              <span class="faq-icon text-xl font-bold text-goldDark transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slateMuted leading-relaxed">
+              Kami menjawab secara jujur: <strong>tidak ada aplikasi web mana pun yang bisa menggantikan kehadiran pengawas di ruangan</strong> (misalnya jika peserta melirik teman atau membawa HP kedua). Peran UMANA CBT adalah menutup celah curang digital (<em>floating app</em>, pindah tab, <em>split-screen</em>, <em>keyboard AI</em>), menumbuhkan kesadaran lewat Pakta Integritas, dan merekam bukti detik-per-detik agar pengawas dapat bertindak tegas namun tetap tenang.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-emeraldRoyal">
+              <span>Bagaimana cara ikut Program Simulasi Gratis atau Referral Rp200.000?</span>
+              <span class="faq-icon text-xl font-bold text-goldDark transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-sm text-slateMuted leading-relaxed">
+              Cukup hubungi WhatsApp resmi kami di <strong>0812-8148-7500</strong>. Untuk Simulasi Gratis, kami akan menyiapkan akses uji coba 1 kelas selama 7 hari di server demo. Untuk Program Referral, cukup daftarkan nama lembaga yang Anda rekomendasikan — begitu aktivasi selesai, apresiasi <strong>Rp200.000</strong> langsung kami transfer.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. DEVELOPER TRUST CARD & FINAL CTA ==================== -->
+  <section class="py-16 bg-white border-t border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <!-- Developer Profile -->
+      <div class="rounded-3xl bg-ivoryWarm border border-emeraldRoyal/15 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+        <div class="w-20 h-20 rounded-2xl bg-emeraldRoyal text-goldLight font-extrabold text-2xl flex items-center justify-center shrink-0 border-2 border-goldRoyal/50 shadow-md">
+          AS
+        </div>
+        <div class="text-center sm:text-left">
+          <div class="text-xs font-extrabold uppercase tracking-widest text-goldDark">Pengembang UMANA Digital &amp; Praktisi Pendidikan</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-emeraldRoyal mt-1">Ahmad Saiful Amin, S.Pd., Gr.</h3>
+          <p class="text-sm text-slateMuted mt-2 leading-relaxed">
+            UMANA CBT v3.0 lahir dari pengalaman langsung menghadapi dinamika ruang ujian di madrasah dan pesantren. Kami hadir bukan sekadar menjual perangkat lunak, melainkan membangun kolaborasi teknologi dan manajerial yang tulus agar ujian berjalan jujur, tertib, dan berwibawa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Final CTA Banner -->
+      <div class="islamic-pattern rounded-3xl p-8 sm:p-12 text-center text-white border border-goldRoyal/40 shadow-xl">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+          Siap Menghadirkan Ujian yang Jujur, Tenang, dan Mandiri?
+        </h2>
+        <p class="mt-3 text-emerald-100/90 text-sm sm:text-base max-w-2xl mx-auto">
+          Jadwalkan sesi demo singkat 15 menit bersama pengembang atau coba langsung server demo kami hari ini.
+        </p>
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20saya%20ingin%20konsultasi%20dan%20jadwalkan%20demo%20UMANA%20CBT%20v3.0."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-extrabold text-emeraldRoyal gold-gradient shadow-lg hover:brightness-105 transition text-sm sm:text-base"
+          >
+            Hubungi WhatsApp: 0812-8148-7500
+          </a>
+          <a
+            href="https://umana-cbt-demo.pages.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-white bg-white/10 hover:bg-white/20 border border-white/25 transition text-sm sm:text-base"
+          >
+            Buka Demo Live &#8599;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-emeraldRoyal text-emerald-100/80 py-10 border-t border-goldRoyal/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="text-center md:text-left">
+        <div class="font-extrabold text-white text-base">UMANA CBT v3.0 — Edisi Wibawa &amp; Anti-Panik</div>
+        <div class="mt-1">&copy; 2026 UMANA Digital • Ahmad Saiful Amin, S.Pd., Gr.</div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 font-semibold">
+        <a href="#keunggulan" class="hover:text-goldLight transition">Keunggulan</a>
+        <a href="#simulasi" class="hover:text-goldLight transition">Simulasi</a>
+        <a href="#harga" class="hover:text-goldLight transition">Harga Jual Putus</a>
+        <a href="https://umana-cbt-demo.pages.dev" target="_blank" rel="noopener noreferrer" class="hover:text-goldLight transition">Demo Live</a>
+        <a href="https://wa.me/6281281487500" target="_blank" rel="noopener noreferrer" class="text-goldLight hover:underline">WA 0812-8148-7500</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a
+    href="https://wa.me/6281281487500?text=Assalamu'alaikum%20Pak%20Ahmad%20Saiful%20Amin%2C%20saya%20ingin%20bertanya%20tentang%20UMANA%20CBT%20v3.0."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat WhatsApp UMANA Digital"
+    class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm shadow-xl shadow-black/25 transition hover:scale-105"
+  >
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="hidden sm:inline">Konsultasi WA</span>
+  </a>
+
+  <!-- ==================== VANILLA JS INTERACTIVITY ==================== -->
+  <script>
+    (() => {
+      // 1. Mobile Navigation Drawer
+      const btnMenu = document.getElementById('btnMobileMenu');
+      const drawer = document.getElementById('mobileDrawer');
+      if (btnMenu && drawer) {
+        btnMenu.addEventListener('click', () => drawer.classList.toggle('hidden'));
+        drawer.querySelectorAll('.mobile-link').forEach((link) => {
+          link.addEventListener('click', () => drawer.classList.add('hidden'));
+        });
+      }
+
+      // 2. Interactive 3-Tab Product Showcase
+      const tabBtns = document.querySelectorAll('.preview-tab-btn');
+      const panels = document.querySelectorAll('.preview-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = 'tab-' + btn.dataset.previewTab;
+          tabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-goldLight', active);
+            b.classList.toggle('text-emeraldRoyal', active);
+            b.classList.toggle('shadow-md', active);
+            b.classList.toggle('bg-white/10', !active);
+            b.classList.toggle('text-emerald-100', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-white/15', !active);
+          });
+          panels.forEach((p) => p.classList.toggle('hidden', p.id !== targetId));
+        });
+      });
+
+      // 3. Interactive Cost-per-Student Transparency Calculator
+      const slider = document.getElementById('calcSlider');
+      const lblSantri = document.getElementById('calcSantriLabel');
+      const selPaket = document.getElementById('calcPaket');
+      const outOnce = document.getElementById('outOncePerSantri');
+      const outThreeYr = document.getElementById('outThreeYearPerSantri');
+      const outPaper = document.getElementById('outPaperSavings');
+
+      const fmtRp = (num) => 'Rp ' + Math.round(num).toLocaleString('id-ID');
+
+      function updateCalc() {
+        const n = parseInt(slider.value, 10) || 300;
+        const price = parseInt(selPaket.value, 10) || 2500000;
+        const oncePerSantri = price / n;
+        const perYear3Yr = oncePerSantri / 3;
+        const paperCost3Yr = n * 20000 * 3;
+        const netSavings3Yr = Math.max(0, paperCost3Yr - price);
+
+        lblSantri.textContent = `${n.toLocaleString('id-ID')} Santri`;
+        outOnce.textContent = fmtRp(oncePerSantri);
+        outThreeYr.textContent = `${fmtRp(perYear3Yr)} / thn`;
+        outPaper.textContent = fmtRp(netSavings3Yr);
+      }
+
+      if (slider && selPaket) {
+        slider.addEventListener('input', updateCalc);
+        selPaket.addEventListener('change', updateCalc);
+        updateCalc();
+      }
+
+      // 4. Interactive FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const body = item.querySelector('.faq-body');
+          const icon = trigger.querySelector('.faq-icon');
+          const isOpen = !body.classList.contains('hidden');
+
+          document.querySelectorAll('.faq-item').forEach((other) => {
+            other.querySelector('.faq-body').classList.add('hidden');
+            other.querySelector('.faq-icon').textContent = '+';
+          });
+
+          if (!isOpen) {
+            body.classList.remove('hidden');
+            icon.textContent = '−';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
